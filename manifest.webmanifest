@@ -3,7 +3,7 @@
   "short_name": "Marmoraria",
   "description": "Orçamentos por medidas, folha de corte e controle da marmoraria",
   "lang": "pt-BR",
-  "id": "./",
+  "id": "https://picuuai.github.io/marmoraria/",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
