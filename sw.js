@@ -1,6 +1,6 @@
 // Guarda os arquivos do sistema no aparelho para ele abrir sem internet.
 // Ao publicar uma versão nova, troque o número abaixo para os aparelhos atualizarem.
-const VERSAO = 'marmoraria-v21';
+const VERSAO = 'marmoraria-v22';
 const ARQUIVOS = [
   'js/convite.js',
   './', 'index.html', 'manifest.webmanifest', 'icone.svg', 'icone-192.png', 'icone-512.png', 'icone-mascara-512.png', 'icone-apple.png', 'css/app.css',
@@ -14,7 +14,7 @@ self.addEventListener('install', e => {
 
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys()
-    .then(nomes => Promise.all(nomes.filter(n => n !== VERSAO).map(n => caches.delete(n))))
+    .then(nomes => Promise.all(nomes.filter(n => n.startsWith('marmoraria-') && n !== VERSAO).map(n => caches.delete(n))))
     .then(() => self.clients.claim()));
 });
 
@@ -30,6 +30,7 @@ self.addEventListener('fetch', e => {
         caches.open(VERSAO).then(c => c.put(e.request, copia));
         return resp;
       })
-      .catch(() => caches.match(e.request, { ignoreSearch: true }).then(r => r || caches.match('index.html')))
+      .catch(() => caches.open(VERSAO).then(c => c.match(e.request, { ignoreSearch: true })
+        .then(r => r || c.match(new URL('index.html', self.registration.scope).href))))
   );
 });
